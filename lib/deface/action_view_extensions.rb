@@ -1,7 +1,7 @@
 ActionView::Template.class_eval do
   alias_method :initialize_without_deface, :initialize
 
-  def initialize(source, identifier, handler, details)
+  def initialize(source, identifier, handler, **details)
     syntax = determine_syntax(handler)
 
     if Rails.application.config.deface.enabled && should_be_defaced?(syntax)
@@ -18,7 +18,7 @@ ActionView::Template.class_eval do
       processed_source = source.to_param
     end
 
-    initialize_without_deface(processed_source, identifier, handler, details)
+    initialize_without_deface(processed_source, identifier, handler, **details)
   end
 
   alias_method :render_without_deface, :render
