@@ -26,7 +26,7 @@ ActionView::Template.class_eval do
   # refresh view to get source again if
   # view needs to be recompiled
   #
-  def render(view, locals, buffer=nil, &block)
+  def render(view, locals, buffer=nil, add_to_stack: true, &block)
 
     if Gem.loaded_specs["rails"].version < Gem::Version.new("6.0.0.beta1") && view.is_a?(ActionView::CompiledTemplates)
       mod = ActionView::CompiledTemplates
